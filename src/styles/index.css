@@ -1,0 +1,47 @@
+/* ============================================
+   HYPER-PPT 2.0 MAIN STYLESHEET
+   Entry Point - Imports All Modules
+   ============================================ */
+
+/* Import Tailwind CSS */
+@import "tailwindcss";
+
+/* Import Design System Modules */
+@import "./_tokens.css";
+@import "./_base.css";
+@import "./_typography.css";
+@import "./_animations.css";
+@import "./_glass.css";
+@import "./_glow.css";
+@import "./_backgrounds.css";
+
+/* ============================================
+   CHART THEME OVERRIDES
+   ============================================ */
+.recharts-text {
+  fill: var(--text-secondary);
+  font-family: var(--font-body);
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--gray-800);
+}
+
+/* ============================================
+   BACKGROUND COLOR UTILITIES
+   ============================================ */
+.bg-accent-blue { background-color: var(--accent-blue); }
+.bg-accent-emerald { background-color: var(--accent-emerald); }
+.bg-accent-amber { background-color: var(--accent-amber); }
+.bg-accent-coral { background-color: var(--accent-coral); }
+.bg-accent-violet { background-color: var(--accent-violet); }
+.bg-accent-cyan { background-color: var(--accent-cyan); }
+.bg-accent-rose { background-color: var(--accent-rose); }
+
+/* Legacy */
+.bg-accent-red { background-color: var(--color-accent-red); }
+.bg-accent-gold { background-color: var(--color-accent-gold); }
+.bg-accent-purple { background-color: var(--color-accent-purple); }
+.bg-accent-green { background-color: var(--color-accent-green); }
+.bg-accent-orange { background-color: var(--color-accent-orange); }

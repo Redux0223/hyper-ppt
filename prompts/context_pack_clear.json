@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "version": "2.0-clear",
+    "description": "精简版组件与设计系统 - 砍掉80%选项，只保留核心"
+  },
+
+  "components_whitelist": {
+    "_note": "只有这些组件允许使用，其他一律禁止",
+
+    "required": {
+      "SlideWrapper": {
+        "import": "import { SlideWrapper } from '@/components'",
+        "usage": "<SlideWrapper className=\"bg-white\">...</SlideWrapper>",
+        "rules": ["必须是最外层容器", "className 只能是 bg-white 或 bg-slate-50"]
+      }
+    },
+
+    "text_animation": {
+      "AnimatedText": {
+        "import": "import { AnimatedText } from '@/components'",
+        "props": {
+          "children": "ReactNode",
+          "delay": "number (0-0.5s)",
+          "direction": "'up' | 'fade'",
+          "className": "string"
+        },
+        "rules": ["delay 不超过 0.5s", "direction 只用 up 或 fade"]
+      },
+      "AnimatedNumber": {
+        "import": "import { AnimatedNumber } from '@/components'",
+        "props": {
+          "value": "number",
+          "suffix": "string (%, x, +等)",
+          "delay": "number"
+        },
+        "rules": ["每页最多 3 个"]
+      },
+      "AnimatedList": {
+        "import": "import { AnimatedList } from '@/components'",
+        "props": {
+          "items": "string[]",
+          "delay": "number",
+          "stagger": "number (0.1)"
+        },
+        "rules": ["items 最多 5 条"]
+      }
+    },
+
+    "charts": {
+      "_note": "每页最多 1 个图表",
+      "SimpleBarChart": {
+        "props": { "data": "[{name, value}]", "color": "string", "height": "160-200" }
+      },
+      "SimpleLineChart": {
+        "props": { "data": "[{name, value}]", "color": "string", "height": "160-200" }
+      },
+      "SimplePieChart": {
+        "props": { "data": "[{name, value}]", "colors": "string[]" }
+      },
+      "SimpleAreaChart": {
+        "props": { "data": "[{name, value}]", "color": "string" }
+      }
+    },
+
+    "images": {
+      "_note": "图片组件，query 必须用英文",
+      "HeroImage": {
+        "props": { "query": "string", "title": "string", "subtitle": "string" },
+        "rules": ["仅用于 cover 和 cta 页"]
+      },
+      "ImageContentSplit": {
+        "props": { "query": "string", "imagePosition": "'left'|'right'", "children": "ReactNode" },
+        "rules": ["用于图文分栏页"]
+      }
+    }
+  },
+
+  "components_blacklist": [
+    "GradientOrb - 禁止",
+    "FloatingShape - 禁止",
+    "DeconLine - 禁止",
+    "GeometricBackground - 禁止",
+    "Floating3DShapes - 禁止",
+    "Scene3DDeco - 禁止",
+    "BreakFrameBox - 禁止",
+    "Model3DShowcase - 禁止",
+    "Themed3DScene - 禁止",
+    "ExplodedView3D - 禁止",
+    "Icon3D - 禁止",
+    "Bar3D - 禁止",
+    "MetricCard - 禁止 (用纯文字替代)"
+  ],
+
+  "design_system_fixed": {
+    "_note": "固定配色，Worker 不能自己选",
+
+    "background": {
+      "primary": "bg-white",
+      "secondary": "bg-slate-50",
+      "forbidden": ["bg-black", "bg-gray-900", "bg-[#0A0A0A]", "任何深色背景"]
+    },
+
+    "text": {
+      "primary": "text-slate-900",
+      "secondary": "text-slate-600",
+      "muted": "text-slate-400"
+    },
+
+    "accent": {
+      "primary": "text-blue-600",
+      "secondary": "text-emerald-600",
+      "forbidden": ["橙色", "金色", "紫色", "粉色", "渐变色"]
+    },
+
+    "chart_colors": ["#3b82f6", "#10b981", "#6366f1", "#f59e0b"]
+  },
+
+  "typography_fixed": {
+    "hero_title": "text-6xl lg:text-8xl font-black text-slate-900",
+    "section_title": "text-4xl lg:text-5xl font-bold text-slate-900",
+    "subtitle": "text-xl lg:text-2xl font-normal text-slate-600",
+    "body": "text-lg text-slate-700 leading-relaxed",
+    "kpi_number": "text-5xl lg:text-7xl font-black",
+    "kpi_label": "text-sm uppercase tracking-wider text-slate-500",
+
+    "forbidden": ["text-xs", "text-9xl", "font-display"]
+  },
+
+  "spacing_fixed": {
+    "page_padding": "px-16 lg:px-24 py-12 lg:py-16",
+    "section_gap": "gap-8 lg:gap-12",
+    "item_gap": "gap-4 lg:gap-6"
+  },
+
+  "animation_rules": {
+    "allowed": {
+      "entry": "opacity 0→1, y 20→0, duration 0.4-0.6s",
+      "stagger": "每个元素间隔 0.1s",
+      "number_countup": "AnimatedNumber 自带"
+    },
+
+    "forbidden": [
+      "repeat: Infinity - 禁止循环动画",
+      "rotate - 禁止旋转",
+      "scale 大幅缩放 - 禁止",
+      "呼吸动画 (opacity pulse) - 禁止",
+      "浮动动画 - 禁止",
+      "超过 5 个动画元素 - 禁止"
+    ]
+  },
+
+  "layout_rules": {
+    "content_limits": {
+      "max_columns": 3,
+      "max_items_per_column": 4,
+      "max_charts_per_page": 1,
+      "chart_height": "160-200px",
+      "max_animated_elements": 5
+    },
+
+    "vertical_distribution": {
+      "title_area": "顶部 20%",
+      "content_area": "中部 60%",
+      "breathing_space": "底部 20% 留空"
+    }
+  },
+
+  "code_template": {
+    "structure": "import { createFileRoute } from '@tanstack/react-router'\nimport { SlideWrapper, AnimatedText } from '@/components'\n\nexport const Route = createFileRoute('/slide_X')({\n  component: SlideX,\n})\n\nfunction SlideX() {\n  return (\n    <SlideWrapper className=\"bg-white\">\n      <div className=\"h-full px-16 lg:px-24 py-12 flex flex-col justify-center\">\n        {/* 内容 */}\n      </div>\n    </SlideWrapper>\n  )\n}",
+
+    "rules": [
+      "SlideWrapper 必须是最外层",
+      "不要在 SlideWrapper 外包 div",
+      "第一行必须是 import",
+      "代码不超过 60 行"
+    ]
+  },
+
+  "quality_checklist": [
+    "背景是 bg-white 或 bg-slate-50?",
+    "没有装饰组件 (GradientOrb 等)?",
+    "没有循环动画 (repeat: Infinity)?",
+    "强调色只有蓝色/绿色?",
+    "动画元素不超过 5 个?",
+    "图表不超过 1 个?",
+    "没有 style={{ color: '#xxx' }}?"
+  ]
+}

@@ -1,0 +1,270 @@
+/* ============================================
+   HYPER-PPT 2.0 ANIMATIONS
+   Keyframes & Animation Utilities
+   ============================================ */
+
+/* ============================================
+   ENTRANCE ANIMATIONS
+   ============================================ */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-left {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-right {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ============================================
+   LINE DRAW ANIMATION
+   ============================================ */
+@keyframes draw-line-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes draw-line-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* ============================================
+   FLOAT ANIMATION (Subtle, Non-Looping by default)
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ============================================
+   COUNT/NUMBER ANIMATION
+   ============================================ */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   SHIMMER EFFECT
+   ============================================ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ============================================
+   PULSE (Subtle glow)
+   ============================================ */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* ============================================
+   DATA FLOW
+   ============================================ */
+@keyframes data-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.data-flow-bg {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: data-flow 3s ease-in-out infinite;
+}
+
+/* ============================================
+   SCROLL REVEAL (CSS Native)
+   ============================================ */
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: scroll-reveal linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+/* ============================================
+   ANIMATION UTILITY CLASSES
+   ============================================ */
+.animate-fade-in {
+  animation: fade-in var(--duration-normal) var(--ease-spring) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up var(--duration-slow) var(--ease-spring) forwards;
+}
+
+.animate-fade-down {
+  animation: fade-down var(--duration-slow) var(--ease-spring) forwards;
+}
+
+.animate-fade-left {
+  animation: fade-left var(--duration-slow) var(--ease-spring) forwards;
+}
+
+.animate-fade-right {
+  animation: fade-right var(--duration-slow) var(--ease-spring) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in var(--duration-slow) var(--ease-bounce) forwards;
+}
+
+.animate-blur-in {
+  animation: blur-in var(--duration-slower) var(--ease-spring) forwards;
+}
+
+.animate-draw-x {
+  animation: draw-line-x var(--duration-slower) var(--ease-spring) forwards;
+  transform-origin: left;
+}
+
+.animate-draw-y {
+  animation: draw-line-y var(--duration-slower) var(--ease-spring) forwards;
+  transform-origin: top;
+}
+
+.animate-count-up {
+  animation: count-up var(--duration-slower) var(--ease-spring) forwards;
+}
+
+/* ============================================
+   ANIMATION DELAYS
+   ============================================ */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* ============================================
+   FILL MODES
+   ============================================ */
+.fill-forwards { animation-fill-mode: forwards; }
+.fill-backwards { animation-fill-mode: backwards; }
+.fill-both { animation-fill-mode: both; }
+
+/* ============================================
+   INITIAL STATE FOR JS ANIMATIONS
+   (Start hidden, reveal via JS/Framer Motion)
+   ============================================ */
+.motion-initial {
+  opacity: 0;
+}
+
+.motion-initial-up {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.motion-initial-scale {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.motion-initial-blur {
+  opacity: 0;
+  filter: blur(10px);
+}

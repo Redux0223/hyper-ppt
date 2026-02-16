@@ -1,0 +1,1255 @@
+{
+  "project_name": "hyper-ppt-module",
+  "description": "Pre-configured React + TanStack Router PPT generation template. Agents only need to modify slide_X.tsx files.",
+  
+  "tech_stack": [
+    "React 19",
+    "Vite 6",
+    "TailwindCSS 4",
+    "TanStack Router",
+    "Framer Motion",
+    "Recharts",
+    "Lucide React Icons",
+    "React Three Fiber (for 3D)"
+  ],
+
+  "file_structure": {
+    "slides": "src/routes/slide_1.tsx ... slide_10.tsx",
+    "components": "src/components/",
+    "styles": "src/index.css",
+    "navigation": "src/routes/__root.tsx (DO NOT MODIFY)"
+  },
+
+  "design_system": {
+    "colors": {
+      "background_base": "#0A0A0A (base background - avoid pure black)",
+      "background_card": "#1A1A1A (card/container background)",
+      "background_elevated": "#262626 (elevated elements)",
+      "text_primary": "#F5F5F5 (main text - avoid pure white)",
+      "text_secondary": "#A3A3A3 (secondary text)",
+      "text_muted": "#737373 (muted text)",
+      "accent_blue": "#60A5FA (tech blue - desaturated)",
+      "accent_indigo": "#6366F1 (corporate indigo)",
+      "accent_emerald": "#34D399 (growth green - desaturated)",
+      "accent_amber": "#D4A574 (luxury gold - warm)",
+      "accent_coral": "#FB923C (creative orange)",
+      "accent_slate": "#9CA3AF (minimal gray)",
+      "semantic_success": "#4ADE80 (positive change)",
+      "semantic_warning": "#FBBF24 (attention)",
+      "semantic_error": "#F87171 (negative change)"
+    },
+    "fonts": {
+      "display": "Playfair Display (serif, for hero titles)",
+      "title": "Montserrat (sans, for section headers)",
+      "sans": "Noto Sans SC + Inter (body text)",
+      "mono": "JetBrains Mono (code)"
+    },
+    "css_utilities": [
+      "font-display, font-title, font-sans, font-mono",
+      "font-heavy, font-bold, font-semibold",
+      "text-[#F5F5F5], text-[#A3A3A3], text-[#737373]",
+      "text-[#60A5FA], text-[#34D399], text-[#D4A574], text-[#FB923C]",
+      "bg-[#0A0A0A], bg-[#1A1A1A], bg-[#262626]",
+      "floating, pulse-glow, shimmer",
+      "tech-grid-bg, geometric-bg, gradient-radial",
+      "slide-container, slide-title, slide-subtitle, slide-body"
+    ]
+  },
+
+  "components": {
+    "SlideWrapper": {
+      "import": "import { SlideWrapper } from '@/components'",
+      "description": "⚠️ 必须包裹每个slide! 提供布局和背景色，动画由__root.tsx统一处理。",
+      "props": {
+        "children": "ReactNode",
+        "className": "string (用于覆盖背景色，如 'bg-gray-50')"
+      },
+      "usage": "<SlideWrapper className=\"bg-white\">...</SlideWrapper>",
+      "rules": [
+        "每个slide_X.tsx必须用SlideWrapper包裹",
+        "className可传入bg-white/bg-gray-50等纯色背景",
+        "禁止在SlideWrapper外层添加其他容器",
+        "SlideWrapper已内置absolute inset-0，无需额外定位",
+        "页面切换动画由__root.tsx的AnimatePresence+motion.div统一处理，SlideWrapper不需要自带动画"
+      ]
+    },
+    "AnimatedText": {
+      "import": "import { AnimatedText } from '@/components'",
+      "description": "Text with entrance animation (fade + blur + slide).",
+      "props": {
+        "children": "ReactNode",
+        "delay": "number (seconds, default: 0)",
+        "direction": "'up' | 'down' | 'left' | 'right' | 'fade'",
+        "duration": "number (seconds, default: 0.8)",
+        "className": "string"
+      }
+    },
+    "AnimatedNumber": {
+      "import": "import { AnimatedNumber } from '@/components'",
+      "description": "Number with count-up animation.",
+      "props": {
+        "value": "number",
+        "prefix": "string (e.g. '$', '¥')",
+        "suffix": "string (e.g. '%', 'M')",
+        "delay": "number",
+        "decimals": "number (default: 0)"
+      }
+    },
+    "AnimatedList": {
+      "import": "import { AnimatedList } from '@/components'",
+      "description": "Staggered list animation.",
+      "props": {
+        "items": "string[]",
+        "delay": "number",
+        "stagger": "number (seconds between items)",
+        "bullet": "ReactNode (default: '•')"
+      }
+    },
+    "GeometricBackground": {
+      "import": "import { GeometricBackground } from '@/components'",
+      "description": "Decorative background with patterns and floating shapes.",
+      "props": {
+        "variant": "'grid' | 'dots' | 'lines' | 'none'",
+        "shapes": "boolean (show floating shapes)"
+      }
+    },
+    "DeconLine": {
+      "import": "import { DeconLine } from '@/components'",
+      "description": "Animated decorative line.",
+      "props": {
+        "orientation": "'horizontal' | 'vertical'",
+        "thickness": "'thin' | 'medium' | 'thick'",
+        "color": "'white' | 'blue' | 'gold' | 'purple'",
+        "delay": "number"
+      }
+    },
+    "FloatingShape": {
+      "import": "import { FloatingShape } from '@/components'",
+      "description": "Animated floating geometric shape.",
+      "props": {
+        "shape": "'circle' | 'square' | 'triangle' | 'ring'",
+        "size": "number (pixels)",
+        "color": "'white' | 'blue' | 'gold' | 'purple'",
+        "opacity": "number (0-1)"
+      }
+    },
+    "BreakFrameBox": {
+      "import": "import { BreakFrameBox } from '@/components'",
+      "description": "Container with offset border effect.",
+      "props": {
+        "children": "ReactNode",
+        "accentColor": "'red' | 'gold' | 'blue' | 'white'",
+        "offset": "number (pixels)"
+      }
+    },
+    "GradientOrb": {
+      "import": "import { GradientOrb } from '@/components'",
+      "description": "Blurred gradient sphere for background decoration.",
+      "props": {
+        "color": "'blue' | 'purple' | 'gold' | 'green'",
+        "size": "number (pixels)",
+        "blur": "number (pixels)"
+      }
+    },
+    "SimpleLineChart": {
+      "import": "import { SimpleLineChart } from '@/components'",
+      "description": "Simple line chart using Recharts.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "color": "'blue' | 'purple' | 'gold' | 'green'",
+        "height": "number",
+        "showGrid": "boolean",
+        "showAxis": "boolean"
+      }
+    },
+    "SimpleBarChart": {
+      "import": "import { SimpleBarChart } from '@/components'",
+      "description": "Simple bar chart.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "color": "string",
+        "height": "number",
+        "horizontal": "boolean"
+      }
+    },
+    "SimplePieChart": {
+      "import": "import { SimplePieChart } from '@/components'",
+      "description": "Pie or donut chart.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "colors": "Array<'blue' | 'purple' | 'gold' | 'green'>",
+        "innerRadius": "number (0 for pie, >0 for donut)"
+      }
+    },
+    "SimpleAreaChart": {
+      "import": "import { SimpleAreaChart } from '@/components'",
+      "description": "Area chart with gradient fill.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "color": "string",
+        "gradient": "boolean"
+      }
+    },
+    "MetricCard": {
+      "import": "import { MetricCard } from '@/components'",
+      "description": "KPI metric display card.",
+      "props": {
+        "label": "string",
+        "value": "string | number",
+        "change": "number (percentage, shows up/down arrow)",
+        "icon": "ReactNode (from lucide-react)",
+        "color": "'blue' | 'purple' | 'gold' | 'green'"
+      }
+    },
+    "ChartWrapper": {
+      "import": "import { ChartWrapper } from '@/components'",
+      "description": "Wrapper for charts with title and animation. 内置min-w-[400px]保证图表有足够宽度。",
+      "props": {
+        "children": "ReactNode",
+        "title": "string",
+        "subtitle": "string",
+        "delay": "number"
+      },
+      "rules": [
+        "ChartWrapper已有min-w-[400px]，确保图表标签完整显示",
+        "图表容器至少要给400px宽度，否则标签会被裁切"
+      ]
+    },
+    "SimpleRadarChart": {
+      "import": "import { SimpleRadarChart } from '@/components'",
+      "description": "雷达图/蛛网图，用于多维度对比。内置minWidth:350px防止标签裁切。",
+      "props": {
+        "data": "Array<{ subject: string; value: number }>",
+        "color": "'blue' | 'green' | 'gold' | 'teal'",
+        "height": "number (建议300-450)"
+      },
+      "rules": [
+        "雷达图需要足够空间显示轴标签，建议放在宽度>=400px的容器中",
+        "subject字段是标签文字，尽量简短(4-6个字)"
+      ]
+    },
+    "SimpleFunnelChart": {
+      "import": "import { SimpleFunnelChart } from '@/components'",
+      "description": "Funnel chart for conversion/process flow.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "colors": "Array<'blue' | 'green' | 'gold'>",
+        "height": "number"
+      }
+    },
+    "SimpleRadialBarChart": {
+      "import": "import { SimpleRadialBarChart } from '@/components'",
+      "description": "Radial bar chart for progress comparison.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "colors": "Array<'blue' | 'green' | 'gold'>",
+        "height": "number"
+      }
+    },
+    "SimpleScatterChart": {
+      "import": "import { SimpleScatterChart } from '@/components'",
+      "description": "Scatter plot for correlation data.",
+      "props": {
+        "data": "Array<{ x: number; y: number }>",
+        "color": "'blue' | 'green'",
+        "height": "number"
+      }
+    },
+    "SimpleComposedChart": {
+      "import": "import { SimpleComposedChart } from '@/components'",
+      "description": "Combined bar + line chart.",
+      "props": {
+        "data": "Array<{ name: string; bar: number; line: number }>",
+        "barColor": "'blue'",
+        "lineColor": "'gold'",
+        "height": "number"
+      }
+    },
+    "ProgressBar": {
+      "import": "import { ProgressBar } from '@/components'",
+      "description": "Animated horizontal progress bar.",
+      "props": {
+        "value": "number",
+        "max": "number (default 100)",
+        "color": "'blue' | 'green'",
+        "label": "string"
+      }
+    },
+    "GaugeChart": {
+      "import": "import { GaugeChart } from '@/components'",
+      "description": "Semi-circular gauge for KPI.",
+      "props": {
+        "value": "number",
+        "max": "number (default 100)",
+        "color": "'blue' | 'green'",
+        "size": "number",
+        "label": "string"
+      }
+    },
+    "Floating3DShapes": {
+      "import": "import { Floating3DShapes } from '@/components'",
+      "description": "Floating 3D decorative shapes background.",
+      "props": {
+        "variant": "'cubes' | 'spheres' | 'mixed' | 'torus'",
+        "color": "string (hex)",
+        "count": "number",
+        "className": "string"
+      }
+    },
+    "Icon3D": {
+      "import": "import { Icon3D } from '@/components'",
+      "description": "3D animated icon.",
+      "props": {
+        "icon": "'chart' | 'cube' | 'sphere' | 'ring' | 'pyramid'",
+        "color": "string (hex)",
+        "size": "number",
+        "className": "string"
+      }
+    },
+    "Bar3D": {
+      "import": "import { Bar3D } from '@/components'",
+      "description": "3D bar chart visualization.",
+      "props": {
+        "data": "Array<{ name: string; value: number }>",
+        "color": "string (hex)",
+        "className": "string"
+      }
+    },
+    "ExplodedView3D": {
+      "import": "import { ExplodedView3D } from '@/components'",
+      "description": "3D product exploded/decomposition view with animation. Use for product showcase slides.",
+      "props": {
+        "preset": "'phone' | 'product' | 'gear'",
+        "primaryColor": "string (hex)",
+        "secondaryColor": "string (hex)",
+        "title": "string",
+        "subtitle": "string",
+        "labels": "string[] (part labels)",
+        "autoExplode": "boolean (default true)",
+        "showControls": "boolean (default true)"
+      }
+    },
+    "Scene3DDeco": {
+      "import": "import { Scene3DDeco } from '@/components'",
+      "description": "Decorative 3D background scene.",
+      "props": {
+        "variant": "'floating-cubes' | 'rotating-ring' | 'pulse-sphere'",
+        "color": "string (hex)",
+        "className": "string"
+      }
+    },
+    "Model3DShowcase": {
+      "import": "import { Model3DShowcase } from '@/components'",
+      "description": "⭐ 真实3D产品模型展示！支持汽车、手机、笔记本等真实模型",
+      "props": {
+        "model": "'car' | 'macbook' | 'iphone' | 'watch' | 'drone' | 'robot' | 自定义URL",
+        "title": "string",
+        "subtitle": "string",
+        "scale": "number (default 1)",
+        "environment": "'studio' | 'sunset' | 'city' | 'warehouse'",
+        "autoRotate": "boolean"
+      },
+      "usage": "<Model3DShowcase model=\"car\" title=\"新能源汽车\" environment=\"sunset\" />"
+    },
+    "Themed3DScene": {
+      "import": "import { Themed3DScene } from '@/components'",
+      "description": "主题化3D场景，自动选择最适合的模型和环境",
+      "props": {
+        "theme": "'ev-car' | 'tech-product' | 'smart-office' | 'industrial' | 'mobile-device'",
+        "title": "string",
+        "subtitle": "string"
+      }
+    },
+    "ProductShowcase": {
+      "import": "import { ProductShowcase } from '@/components'",
+      "description": "产品展示布局：左3D模型+右功能列表",
+      "props": {
+        "modelUrl": "string (GLTF URL)",
+        "productName": "string",
+        "features": "string[]",
+        "primaryColor": "string (hex)"
+      }
+    },
+    "UnsplashImage": {
+      "import": "import { UnsplashImage } from '@/components'",
+      "description": "🖼️ 自动从Unsplash获取主题图片！用英文关键词搜索",
+      "props": {
+        "query": "string (英文关键词，如 'electric car', 'business meeting')",
+        "overlay": "boolean (添加暗色遮罩)",
+        "overlayOpacity": "number (0-1)",
+        "blur": "boolean (模糊效果)"
+      },
+      "usage": "<UnsplashImage query=\"electric car sunset\" className=\"h-full\" overlay overlayOpacity={0.3} />"
+    },
+    "HeroImage": {
+      "import": "import { HeroImage } from '@/components'",
+      "description": "全屏背景图+标题覆盖层",
+      "props": {
+        "query": "string (Unsplash搜索词)",
+        "title": "string",
+        "subtitle": "string",
+        "align": "'left' | 'center' | 'right'"
+      }
+    },
+    "ImageContentSplit": {
+      "import": "import { ImageContentSplit } from '@/components'",
+      "description": "左右分割布局：图片+内容",
+      "props": {
+        "query": "string",
+        "imagePosition": "'left' | 'right'",
+        "children": "ReactNode"
+      }
+    },
+    "ImageGrid": {
+      "import": "import { ImageGrid } from '@/components'",
+      "description": "图片网格展示",
+      "props": {
+        "queries": "string[] (多个搜索词)",
+        "columns": "2 | 3 | 4",
+        "captions": "string[]"
+      }
+    },
+    "BackgroundImage": {
+      "import": "import { BackgroundImage } from '@/components'",
+      "description": "背景图容器",
+      "props": {
+        "query": "string",
+        "children": "ReactNode",
+        "overlayOpacity": "number"
+      }
+    }
+  },
+
+  "icons": {
+    "library": "lucide-react",
+    "import": "import { IconName } from 'lucide-react'",
+    "common_icons": [
+      "TrendingUp, TrendingDown",
+      "Users, User",
+      "Target, Zap, Star",
+      "ArrowRight, ArrowLeft, ChevronRight",
+      "Check, X, AlertCircle",
+      "BarChart2, PieChart, LineChart",
+      "Mail, Phone, Globe"
+    ]
+  },
+
+  "design_philosophy": {
+    "core_principle": "极简、留白、呼吸感 - 让内容自然呈现，不用容器包裹",
+    "anti_patterns": [
+      "❌ 用 bg-white/80, bg-gray-100 等背景包裹文字",
+      "❌ 用 border rounded shadow 给文字加框",
+      "❌ 数据放在带背景的容器里",
+      "❌ 页面元素过于密集"
+    ],
+    "good_patterns": [
+      "✅ 文字直接显示在纯色背景上",
+      "✅ 用 border-l-4 border-primary 左侧彩条装饰段落",
+      "✅ 数据用纯字体层级: text-8xl数字 + text-xs标签",
+      "✅ 列表用 flex gap-4 + 图标，无需卡片"
+    ]
+  },
+
+  "visual_hierarchy": {
+    "hero_title": "text-7xl lg:text-9xl font-black",
+    "section_title": "text-5xl lg:text-7xl font-bold",
+    "subtitle": "text-2xl lg:text-3xl font-light text-gray-600",
+    "body": "text-lg lg:text-xl text-gray-700 leading-relaxed",
+    "kpi_number": "text-6xl lg:text-8xl font-black",
+    "kpi_label": "text-sm uppercase tracking-widest text-gray-400",
+    "forbidden": ["text-xs"]
+  },
+
+  "layout_rules": {
+    "_CRITICAL": "这些是强制性规则，Worker必须严格遵守，违反将导致视觉问题",
+    "spacing": {
+      "min_page_padding": "px-16 lg:px-20 py-16 - 页面内容区必须有足够边距，内容不能顶格",
+      "min_section_gap": "gap-12 lg:gap-16 - 主要区块之间的最小间距",
+      "min_item_gap": "gap-6 lg:gap-8 - 列表/网格项之间的最小间距",
+      "safe_area": "内容不得超出视口85%的区域，四周保留15%呼吸空间"
+    },
+    "content_density": {
+      "max_columns": "一页最多3栏内容，超过3栏必须简化或分页",
+      "max_items_per_column": "每栏最多4个条目，超过需要精简",
+      "max_bullets_visible": "一页最多展示12个要点（3栏×4条），超过必须分页或使用折叠",
+      "max_charts_per_page": "一页最多2个图表，且总高度不超过视口50%",
+      "chart_height_limit": "单个图表高度建议180-220px，不要超过250px"
+    },
+    "vertical_distribution": {
+      "title_area": "页面顶部20-25%用于标题区",
+      "content_area": "页面中部50-60%用于主内容",
+      "footer_area": "页面底部15-20%留作呼吸空间或装饰",
+      "never_fill_100": "永远不要试图填满100%的垂直空间"
+    },
+    "forbidden_patterns": [
+      "内容紧贴页面边缘（px-8或更小）",
+      "垂直方向塞满无间隙（py-8或更小）",
+      "图表高度超过280px",
+      "单页超过3个主要内容区块",
+      "text-xs用于任何可见文本（连标签也至少text-sm）"
+    ]
+  },
+
+  "page_toolkit": {
+    "_description": "工具箱用于指导Worker自由发挥：同一Deck保持字体/主色一致，但每一页应选择不同的布局+动效+视觉装饰组合。工具箱只描述效果意图，不提供固定代码或固定class。",
+    "deck_level_invariants": [
+      "字体家族、字号层级、行高体系全Deck一致",
+      "主背景/前景与主强调色全Deck一致；允许每页在强调色上做轻微tint作为装饰，但不要变成五彩拼贴",
+      "动效节奏一致：同类元素使用相近的时长与easing（让观感高级，而不是杂乱）",
+      "同类信息结构一致：标题/副标题/正文/数据的层级关系不随页面变化",
+      "减少认知负担：复杂转场只在少数关键页出现，其他页用更克制的衔接"
+    ],
+    "motion_best_practices": {
+      "duration_guidelines_ms": [
+        "微反馈(按钮/切换/勾选)：约 100ms",
+        "组件级入场/视图变化：约 200–300ms",
+        "大幅移动/大屏幕大范围变化：约 300–400ms；尽量不超过 500ms",
+        "入场通常略慢、退场略快（例如入场 300ms，退场 200–250ms）"
+      ],
+      "easing_guidelines": [
+        "避免线性运动，线性会显得生硬",
+        "入场优先 ease-out：快速响应并在末端减速便于视线落点",
+        "退场可用 ease-in：离开时加速更干脆"
+      ],
+      "accessibility": [
+        "必须支持 reduced motion：开启时降级为淡入淡出，关闭粒子/循环装饰",
+        "避免长时间大幅抖动、闪烁与高频位移（对易敏人群不友好）"
+      ],
+      "performance": [
+        "优先 transform/opacity/filter 的轻量变化，避免频繁触发布局重排",
+        "背景装饰动效要慢、幅度小、透明度低，不能抢内容"
+      ]
+    },
+    "layout_presets": [
+      {
+        "name": "centered_hero",
+        "intent": "单焦点居中，标题/核心数字为视觉锚点",
+        "good_for": "封面、章节页、强结论页、CTA",
+        "notes": "留出足够安全边距，避免内容贴边"
+      },
+      {
+        "name": "split_narrative",
+        "intent": "左右分栏叙事，一侧文字一侧图像/图表",
+        "good_for": "产品功能、问题-解决、数据+解释",
+        "notes": "两栏垂直居中；文字区不要做卡片底"
+      },
+      {
+        "name": "magazine_asymmetric",
+        "intent": "杂志排版：不对称但平衡，图文错落产生张力",
+        "good_for": "培训课件、洞察页、创意主题",
+        "notes": "用对齐线与留白维持秩序，不要随意漂浮"
+      },
+      {
+        "name": "grid_showcase",
+        "intent": "网格陈列：多要素同权展示",
+        "good_for": "功能清单、优势点、案例亮点",
+        "notes": "用字号与间距做层级，不要给每格上不透明背景"
+      },
+      {
+        "name": "timeline",
+        "intent": "时间线/步骤线，强调顺序与节奏",
+        "good_for": "roadmap、流程、五步法",
+        "notes": "每个节点的视觉语言一致，强调色只点缀关键节点"
+      },
+      {
+        "name": "radial_map",
+        "intent": "中心-辐射结构，表达生态/系统/网络",
+        "good_for": "生态系统、架构图、组织关系",
+        "notes": "中心点最强，外围信息弱化，避免所有节点同等抢眼"
+      }
+    ],
+    "motion_presets": [
+      {
+        "name": "soft_fade",
+        "intent": "轻柔淡入，克制高级",
+        "good_for": "商务/学术",
+        "notes": "适合大部分元素作为基础入场"
+      },
+      {
+        "name": "lift_in",
+        "intent": "从下方轻微上浮进入，带出空间感",
+        "good_for": "段落、列表",
+        "notes": "幅度小，速度快，避免像弹窗"
+      },
+      {
+        "name": "drop_in",
+        "intent": "从上方落下进入，强调“落点”",
+        "good_for": "标题、关键数字",
+        "notes": "配合减速结尾更稳"
+      },
+      {
+        "name": "slide_in_left",
+        "intent": "从左侧推入，强化阅读方向",
+        "good_for": "条目型信息",
+        "notes": "与列表stagger配合很好"
+      },
+      {
+        "name": "slide_in_right",
+        "intent": "从右侧推入，适合右侧视觉区",
+        "good_for": "图片、图表",
+        "notes": "与左侧文本形成对话"
+      },
+      {
+        "name": "scale_pop",
+        "intent": "从小到正常的放大进入，强调出现感",
+        "good_for": "徽章、指标、重点词",
+        "notes": "控制在轻微范围，避免过于卡通"
+      },
+      {
+        "name": "blur_focus",
+        "intent": "从模糊到清晰，像镜头对焦",
+        "good_for": "章节标题、核心结论",
+        "notes": "可用于“聚焦进入”的主题"
+      },
+      {
+        "name": "reveal_wipe",
+        "intent": "遮罩擦除式显现，像揭幕",
+        "good_for": "标题、横条、分隔线",
+        "notes": "与杂志排版很搭"
+      },
+      {
+        "name": "reveal_clip",
+        "intent": "裁切边界展开显现，强调形状设计",
+        "good_for": "图片、插图区块",
+        "notes": "要保证内容不被裁切得难读"
+      },
+      {
+        "name": "stagger_write",
+        "intent": "逐条“书写出现”的感觉（节奏错开）",
+        "good_for": "培训课件列表、关键点",
+        "notes": "速度略慢于普通stagger，营造书写感"
+      },
+      {
+        "name": "typewriter",
+        "intent": "逐字出现，适合金句/定义",
+        "good_for": "定义、标语",
+        "notes": "只用于少量文本，避免拖沓"
+      },
+      {
+        "name": "hand_drawn",
+        "intent": "手绘线条逐笔绘制的感觉",
+        "good_for": "箭头、圈注、强调线",
+        "notes": "用于点睛，不要覆盖大量内容"
+      },
+      {
+        "name": "assemble",
+        "intent": "元素像零件一样从四周组装到位",
+        "good_for": "产品功能组合、流程图",
+        "notes": "各部件路径要有秩序，避免乱飞"
+      },
+      {
+        "name": "scatter_and_settle",
+        "intent": "轻微散开再回到位，表达“重组”",
+        "good_for": "章节转场、概念重构",
+        "notes": "散开距离要小，优雅而非夸张"
+      },
+      {
+        "name": "flip_card",
+        "intent": "3D翻转揭示背面内容",
+        "good_for": "对比、前后、误区 vs 正解",
+        "notes": "用在少量卡片，避免眩晕"
+      },
+      {
+        "name": "tilt_perspective",
+        "intent": "轻微透视倾斜，营造悬浮产品感",
+        "good_for": "产品展示、截图Mock",
+        "notes": "配合真实阴影更可信"
+      },
+      {
+        "name": "parallax_layers",
+        "intent": "前景/中景/背景不同速度移动，空间层次",
+        "good_for": "封面、过渡页",
+        "notes": "只做轻微位移与低对比背景"
+      },
+      {
+        "name": "pulse_emphasis",
+        "intent": "呼吸/脉冲强调注意力",
+        "good_for": "CTA、关键数字",
+        "notes": "频率慢，避免闪烁"
+      },
+      {
+        "name": "shimmer_sweep",
+        "intent": "高光扫过，像聚光灯",
+        "good_for": "标题关键字、徽章",
+        "notes": "强度低，避免廉价"
+      },
+      {
+        "name": "orbit",
+        "intent": "围绕中心缓慢轨道运动",
+        "good_for": "生态/系统/网络",
+        "notes": "保持低透明度不抢主内容"
+      },
+      {
+        "name": "float_ambient",
+        "intent": "缓慢漂浮的环境动效",
+        "good_for": "背景装饰",
+        "notes": "幅度小、周期长"
+      },
+      {
+        "name": "glitch_micro",
+        "intent": "极轻微的“错位抖动/扫描”科技感",
+        "good_for": "科技主题的点缀",
+        "notes": "只能微弱、短促，避免影响可读性"
+      },
+      {
+        "name": "ink_spread",
+        "intent": "墨迹/油墨扩散式出现",
+        "good_for": "超现实/拼贴风格",
+        "notes": "适合少数章节页"
+      }
+    ],
+    "transition_presets": [
+      {
+        "name": "crossfade",
+        "intent": "经典交叉淡入淡出",
+        "good_for": "大多数页面衔接",
+        "notes": "最不出错"
+      },
+      {
+        "name": "push_horizontal",
+        "intent": "水平推入推出，像翻页",
+        "good_for": "叙事推进",
+        "notes": "方向要一致"
+      },
+      {
+        "name": "push_vertical",
+        "intent": "上下推入，像章节下翻",
+        "good_for": "目录/章节切换",
+        "notes": "适合信息层级变化"
+      },
+      {
+        "name": "zoom_through",
+        "intent": "轻微缩放穿越，增强沉浸",
+        "good_for": "产品发布会",
+        "notes": "缩放不要过大"
+      },
+      {
+        "name": "blur_cross",
+        "intent": "过渡瞬间轻微模糊再清晰",
+        "good_for": "科技/超现实",
+        "notes": "控制在短时间内"
+      },
+      {
+        "name": "wipe",
+        "intent": "擦除式切换，像揭幕",
+        "good_for": "章节页、金句",
+        "notes": "配合图形语言"
+      },
+      {
+        "name": "curtain",
+        "intent": "幕布拉开/合上",
+        "good_for": "舞台感场景",
+        "notes": "不要每页都用"
+      },
+      {
+        "name": "iris",
+        "intent": "圆形开合（聚光灯）",
+        "good_for": "聚焦关键概念",
+        "notes": "要保证不遮挡阅读"
+      },
+      {
+        "name": "split_diagonal",
+        "intent": "对角线分割切换（解构主义感）",
+        "good_for": "杂志/解构风格",
+        "notes": "与黑白强对比很搭"
+      },
+      {
+        "name": "shutter_blinds",
+        "intent": "百叶窗式开合",
+        "good_for": "数据切片、章节间隔",
+        "notes": "节奏要快"
+      },
+      {
+        "name": "tile_scatter",
+        "intent": "碎片化散射离场",
+        "good_for": "强转场、段落换幕",
+        "notes": "只用于关键页"
+      },
+      {
+        "name": "tile_gather",
+        "intent": "碎片聚合入场",
+        "good_for": "强开场",
+        "notes": "与tile_scatter成对"
+      },
+      {
+        "name": "pixel_dissolve",
+        "intent": "像素溶解/阈值显隐",
+        "good_for": "科技、数字主题",
+        "notes": "像素块不要太大"
+      },
+      {
+        "name": "ink_bleed",
+        "intent": "油墨渗透式切换",
+        "good_for": "艺术/超现实",
+        "notes": "与纸质纹理搭配"
+      },
+      {
+        "name": "page_flip",
+        "intent": "翻页效果",
+        "good_for": "课程/书籍隐喻",
+        "notes": "幅度小更高级"
+      },
+      {
+        "name": "book_open",
+        "intent": "像打开书本的揭示",
+        "good_for": "章节开始",
+        "notes": "配合大标题"
+      },
+      {
+        "name": "smear",
+        "intent": "轻微运动模糊拖影，强调速度",
+        "good_for": "快节奏发布会",
+        "notes": "控制强度，避免眩晕"
+      },
+      {
+        "name": "glitch_cut",
+        "intent": "短促“故障切割”跳切",
+        "good_for": "科技/安全主题的点缀",
+        "notes": "只做瞬时点缀"
+      },
+      {
+        "name": "shared_element_morph",
+        "intent": "共享元素连续变形（位置/尺寸/形状衔接）",
+        "good_for": "从概览到细节",
+        "notes": "能显著降低认知负担"
+      },
+      {
+        "name": "match_cut",
+        "intent": "构图保持一致的“匹配剪辑”式转场",
+        "good_for": "讲故事与节奏推进",
+        "notes": "高级但隐形"
+      }
+    ],
+    "visual_presets": [
+      {
+        "name": "noise_grain",
+        "intent": "轻微颗粒/噪点，让画面更“胶片/杂志”",
+        "good_for": "几乎所有风格",
+        "notes": "透明度低，避免脏"
+      },
+      {
+        "name": "paper_texture",
+        "intent": "纸张纹理，增强教育/拼贴气质",
+        "good_for": "培训课件、解构主义",
+        "notes": "避免影响文字对比"
+      },
+      {
+        "name": "halftone",
+        "intent": "半调网点，复古印刷感",
+        "good_for": "海报风、超现实",
+        "notes": "只做背景局部"
+      },
+      {
+        "name": "duotone_photo",
+        "intent": "图片双色化，统一色调并强化品牌",
+        "good_for": "产品发布会、风格统一",
+        "notes": "配合统一的轻薄遮罩"
+      },
+      {
+        "name": "gradient_orb",
+        "intent": "柔和的渐变光晕/光球，提升高级感与层次",
+        "good_for": "封面、章节页、CTA",
+        "notes": "强度低、模糊大、透明度低；只做背景点缀"
+      },
+      {
+        "name": "gradient_mesh",
+        "intent": "多层柔光叠加形成的渐变网格/色块",
+        "good_for": "封面、过渡页、产品发布会",
+        "notes": "避免彩虹乱炫；建议围绕主色系做tint"
+      },
+      {
+        "name": "wireframe_grid",
+        "intent": "线框网格/工程图感",
+        "good_for": "科技/架构主题",
+        "notes": "低对比、低透明"
+      },
+      {
+        "name": "connection_network",
+        "intent": "点线连接网络，表达“连接/数据流”",
+        "good_for": "AI/IoT/平台生态",
+        "notes": "不要太密"
+      },
+      {
+        "name": "geometric_lines",
+        "intent": "抽象几何线条/折线框架，增强结构感",
+        "good_for": "商务、科技、杂志排版",
+        "notes": "线条细、透明度低，优先作为对齐线而非装饰乱画"
+      },
+      {
+        "name": "floating_particles",
+        "intent": "少量漂浮粒子/光点，提升生命力",
+        "good_for": "封面、过渡页、科技主题",
+        "notes": "粒子数量少、速度慢、交互关闭(pointer-events none)"
+      },
+      {
+        "name": "waveform",
+        "intent": "声波/波形意象",
+        "good_for": "会议、音频、通信",
+        "notes": "作为底纹或局部装饰"
+      },
+      {
+        "name": "scanlines",
+        "intent": "极轻扫描线，增加数字设备感",
+        "good_for": "科技主题",
+        "notes": "只在深色背景适用"
+      },
+      {
+        "name": "vignette",
+        "intent": "柔和暗角/聚光，集中注意力",
+        "good_for": "封面与结论页",
+        "notes": "不要让边角变脏"
+      },
+      {
+        "name": "spotlight_cone",
+        "intent": "聚光锥形光束，舞台感",
+        "good_for": "CTA、重点揭示",
+        "notes": "强度低于内容层级"
+      },
+      {
+        "name": "torn_collage",
+        "intent": "撕纸拼贴边缘（数字感被打破）",
+        "good_for": "超现实/教育美学",
+        "notes": "用于局部框架，而不是包文字"
+      },
+      {
+        "name": "tape_stickers",
+        "intent": "胶带/便签贴纸元素（可做互动提示）",
+        "good_for": "工作坊、练习页",
+        "notes": "贴纸用于提示而非承载大段正文"
+      },
+      {
+        "name": "handdrawn_arrows",
+        "intent": "手绘箭头/圈注，强调引导与互动",
+        "good_for": "培训课件、演示讲解",
+        "notes": "颜色只用主强调色"
+      },
+      {
+        "name": "rubber_stamp",
+        "intent": "橡皮章/印章质感，强化“结论/通过/注意”",
+        "good_for": "总结、风险提示",
+        "notes": "少用，点睛"
+      },
+      {
+        "name": "margin_markers",
+        "intent": "页边标注/章节标签，杂志结构感",
+        "good_for": "长Deck的导航感",
+        "notes": "让用户知道当前章节"
+      },
+      {
+        "name": "editorial_rule_lines",
+        "intent": "细分隔线/对齐线（排版秩序）",
+        "good_for": "任何排版页",
+        "notes": "线条要细、低对比"
+      },
+      {
+        "name": "chromatic_micro",
+        "intent": "极轻色散边缘，科技超现实点缀",
+        "good_for": "科技主题",
+        "notes": "仅用于装饰元素，不用于正文"
+      },
+      {
+        "name": "long_shadow",
+        "intent": "长投影，平面但有层次",
+        "good_for": "图标、徽章",
+        "notes": "不用于数据容器"
+      },
+      {
+        "name": "rim_light",
+        "intent": "边缘轮廓光，突出主体",
+        "good_for": "产品截图、3D模型",
+        "notes": "强调色点缀即可"
+      },
+      {
+        "name": "glass_hint",
+        "intent": "轻薄玻璃质感，仅用于交互/浮层提示",
+        "good_for": "提示框、悬浮标签",
+        "notes": "不要用来包正文段落"
+      },
+      {
+        "name": "cutout_mask",
+        "intent": "照片/插图裁切成不规则形状（剪贴感）",
+        "good_for": "创意主题",
+        "notes": "保留清晰边缘与留白"
+      },
+      {
+        "name": "index_tabs",
+        "intent": "像文档页签一样的章节提示",
+        "good_for": "课程结构、产品方案",
+        "notes": "增强可导航性"
+      }
+    ],
+    "stagger_presets": [
+      {
+        "name": "cascade_fast",
+        "intent": "快速瀑布式依次进入（节奏利落）",
+        "good_for": "3-6条要点",
+        "notes": "适合数据页与产品功能页"
+      },
+      {
+        "name": "cascade_soft",
+        "intent": "缓慢瀑布式依次进入（更有仪式感）",
+        "good_for": "章节页、金句",
+        "notes": "不要拖得太长"
+      },
+      {
+        "name": "center_out",
+        "intent": "从中间到两侧的顺序展开",
+        "good_for": "双列/三列结构",
+        "notes": "用于强调“扩散/覆盖”"
+      },
+      {
+        "name": "top_down",
+        "intent": "从上到下顺序出现（符合阅读）",
+        "good_for": "列表/步骤",
+        "notes": "最不出错"
+      },
+      {
+        "name": "bottom_up",
+        "intent": "从下到上顺序出现（更有推进感）",
+        "good_for": "结论递进",
+        "notes": "幅度小"
+      },
+      {
+        "name": "left_right",
+        "intent": "从左到右依次进入（时间/流程感）",
+        "good_for": "横向时间线",
+        "notes": "与push_horizontal转场配合"
+      },
+      {
+        "name": "radial",
+        "intent": "围绕中心环绕出现（生态/网络）",
+        "good_for": "radial_map",
+        "notes": "外围节点弱化"
+      },
+      {
+        "name": "random_sparkle",
+        "intent": "随机但克制的点亮出现（“闪现”感）",
+        "good_for": "创意主题点缀",
+        "notes": "避免太随机导致杂乱"
+      }
+    ],
+    "data_motion_presets": [
+      {
+        "name": "count_up",
+        "intent": "数字从0平滑增长到目标值",
+        "good_for": "KPI/指标",
+        "notes": "用在1-3个关键数字"
+      },
+      {
+        "name": "count_up_pulse",
+        "intent": "数字增长结束时轻微呼吸强调",
+        "good_for": "关键结论数字",
+        "notes": "脉冲幅度小"
+      },
+      {
+        "name": "delta_pop",
+        "intent": "增长/下降的差值徽章弹出",
+        "good_for": "对比页",
+        "notes": "正负用不同语义颜色tint"
+      },
+      {
+        "name": "progress_fill",
+        "intent": "进度条从0填充到目标值",
+        "good_for": "成熟度/完成率",
+        "notes": "条要粗、标签要大"
+      },
+      {
+        "name": "bar_grow",
+        "intent": "柱状图从底部生长",
+        "good_for": "对比数据",
+        "notes": "每根柱子稍微错开"
+      },
+      {
+        "name": "line_draw",
+        "intent": "折线从左到右绘制",
+        "good_for": "趋势数据",
+        "notes": "配合节点点亮更清晰"
+      },
+      {
+        "name": "area_fill",
+        "intent": "面积填充从0逐渐铺开",
+        "good_for": "增长与规模感",
+        "notes": "透明度低，不盖文字"
+      },
+      {
+        "name": "pie_reveal",
+        "intent": "饼图从0到完整扇形展开",
+        "good_for": "占比数据",
+        "notes": "先扇形，后标签"
+      },
+      {
+        "name": "radar_expand",
+        "intent": "雷达图从中心向外扩张",
+        "good_for": "能力维度对比",
+        "notes": "标签要短，避免拥挤"
+      },
+      {
+        "name": "highlight_sweep",
+        "intent": "关键指标高光扫过（强调）",
+        "good_for": "数据讲解",
+        "notes": "一页最多1-2次"
+      },
+      {
+        "name": "table_row_reveal",
+        "intent": "表格按行揭示（读数节奏）",
+        "good_for": "对比表",
+        "notes": "避免滚动，控制行数"
+      },
+      {
+        "name": "sparkline_trace",
+        "intent": "小型火花线快速描绘",
+        "good_for": "多指标概览",
+        "notes": "线要粗，少装饰"
+      }
+    ],
+    "interaction_presets": [
+      {
+        "name": "hover_lift",
+        "intent": "悬停时轻微抬起+阴影增强（可点击感）",
+        "good_for": "卡片、按钮",
+        "notes": "在PPT预览里也能提升“活着”的感觉"
+      },
+      {
+        "name": "hover_glow",
+        "intent": "悬停出现柔和光晕",
+        "good_for": "CTA、徽章",
+        "notes": "光晕颜色跟随主色"
+      },
+      {
+        "name": "hover_underline_reveal",
+        "intent": "悬停下划线从左到右展开",
+        "good_for": "链接、重点词",
+        "notes": "强调阅读动线"
+      },
+      {
+        "name": "hover_icon_nudge",
+        "intent": "悬停时图标轻微位移/旋转（提示可交互）",
+        "good_for": "要点图标、按钮箭头",
+        "notes": "幅度很小"
+      },
+      {
+        "name": "hover_tilt",
+        "intent": "悬停轻微倾斜（产品卡更有质感）",
+        "good_for": "产品展示卡",
+        "notes": "不用于正文块"
+      },
+      {
+        "name": "focus_ring",
+        "intent": "键盘聚焦态清晰可见（可访问性）",
+        "good_for": "所有可交互元素",
+        "notes": "必须有"
+      },
+      {
+        "name": "press_feedback",
+        "intent": "按下时轻微缩放（触感反馈）",
+        "good_for": "按钮",
+        "notes": "快、短、干脆"
+      },
+      {
+        "name": "expand_details",
+        "intent": "悬停/点击展开更多信息（细节层）",
+        "good_for": "团队卡、案例卡",
+        "notes": "默认视图要足够清晰"
+      },
+      {
+        "name": "tooltip_hint",
+        "intent": "悬停出现轻薄提示（小知识点）",
+        "good_for": "术语解释",
+        "notes": "轻薄，不遮挡主要内容"
+      },
+      {
+        "name": "cursor_follow_highlight",
+        "intent": "鼠标附近的轻微高光跟随（演示氛围）",
+        "good_for": "超现实/创意主题",
+        "notes": "强度低，避免干扰"
+      }
+    ],
+    "ambient_loop_presets": [
+      {
+        "name": "slow_rotate",
+        "intent": "极慢旋转（背景结构感）",
+        "good_for": "线框圆环、装饰线",
+        "notes": "周期长，几乎察觉不到"
+      },
+      {
+        "name": "float_drift",
+        "intent": "缓慢漂移（空气感）",
+        "good_for": "光球、粒子",
+        "notes": "幅度小"
+      },
+      {
+        "name": "breathing_opacity",
+        "intent": "低频呼吸透明度",
+        "good_for": "背景遮罩、光晕",
+        "notes": "避免闪烁"
+      },
+      {
+        "name": "gradient_shift",
+        "intent": "背景渐变缓慢漂移（活的背景）",
+        "good_for": "封面/过渡页",
+        "notes": "色相变化要小"
+      },
+      {
+        "name": "sparkle_twinkle",
+        "intent": "少量点光轻微闪烁",
+        "good_for": "夜景/科技",
+        "notes": "频率低、数量少"
+      },
+      {
+        "name": "orbit_slow",
+        "intent": "围绕中心缓慢轨道运动",
+        "good_for": "radial_map",
+        "notes": "让用户感知“系统在运行”"
+      },
+      {
+        "name": "scan_sweep",
+        "intent": "极轻扫描高光扫过（科技设备感）",
+        "good_for": "科技主题",
+        "notes": "只做点缀"
+      },
+      {
+        "name": "noise_drift",
+        "intent": "噪点纹理轻微移动（更真实）",
+        "good_for": "胶片/杂志",
+        "notes": "幅度极小"
+      },
+      {
+        "name": "parallax_micro",
+        "intent": "非常轻微的层级视差（深度）",
+        "good_for": "封面",
+        "notes": "不要影响阅读"
+      },
+      {
+        "name": "underline_marquee",
+        "intent": "标题下的细线缓慢流动（高级感）",
+        "good_for": "章节标题",
+        "notes": "保持克制"
+      }
+    ]
+  },
+
+  "agent_rules": {
+    "MUST_DO": [
+      "默认背景推荐纯色(bg-white/bg-slate-50)，但可根据用户主题调整",
+      "标题用 text-5xl 到 text-7xl",
+      "段落用 border-l-4 border-primary pl-6 装饰",
+      "数据直接显示，用字体层级区分",
+      "适度留白: p-12 lg:p-16, gap-6 lg:gap-8",
+      "每页4-6个视觉元素，充分利用空间"
+    ],
+    "MUST_NOT": [
+      "🚫 给文字段落加不透明背景容器(bg-white/80等)",
+      "🚫 给数据加 rounded shadow border 容器",
+      "🚫 使用 text-sm text-base 小字体",
+      "🚫 元素过于密集拥挤",
+      "🚫 每个元素都有独立背景形成马赛克"
+    ],
+    "code_rules": [
+      "Only modify slide_X.tsx files",
+      "Use components from @/components",
+      "Use motion from framer-motion",
+      "Use lucide-react for icons",
+      "🚫 禁止从lucide-react导入Route图标，会与TanStack Router冲突，用Navigation或Map替代"
+    ]
+  }
+}

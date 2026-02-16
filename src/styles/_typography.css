@@ -1,0 +1,191 @@
+/* ============================================
+   HYPER-PPT 2.0 TYPOGRAPHY
+   Responsive Text Utilities
+   ============================================ */
+
+/* ============================================
+   FONT FAMILIES
+   ============================================ */
+.font-display { font-family: var(--font-display); }
+.font-title { font-family: var(--font-title); }
+.font-sans { font-family: var(--font-sans); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+/* ============================================
+   FONT WEIGHTS
+   ============================================ */
+.font-thin { font-weight: 100; }
+.font-extralight { font-weight: 200; }
+.font-light { font-weight: 300; }
+.font-normal { font-weight: 400; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black { font-weight: 900; }
+
+/* ============================================
+   RESPONSIVE TEXT SIZES (clamp-based)
+   ============================================ */
+.text-display-xl {
+  font-size: var(--text-display-xl);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tighter);
+}
+
+.text-display-lg {
+  font-size: var(--text-display-lg);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-snug);
+}
+
+.text-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+}
+
+.text-body-lg {
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
+}
+
+.text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+}
+
+/* ============================================
+   TRACKING (Letter Spacing)
+   ============================================ */
+.tracking-tighter { letter-spacing: var(--tracking-tighter); }
+.tracking-tight { letter-spacing: var(--tracking-tight); }
+.tracking-normal { letter-spacing: var(--tracking-normal); }
+.tracking-wide { letter-spacing: var(--tracking-wide); }
+.tracking-wider { letter-spacing: var(--tracking-wider); }
+.tracking-widest { letter-spacing: var(--tracking-widest); }
+
+/* ============================================
+   LEADING (Line Height)
+   ============================================ */
+.leading-none { line-height: var(--leading-none); }
+.leading-tight { line-height: var(--leading-tight); }
+.leading-snug { line-height: var(--leading-snug); }
+.leading-normal { line-height: var(--leading-normal); }
+.leading-relaxed { line-height: var(--leading-relaxed); }
+.leading-loose { line-height: var(--leading-loose); }
+
+/* ============================================
+   TEXT COLORS
+   ============================================ */
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-disabled { color: var(--text-disabled); }
+
+/* Accent Text Colors */
+.text-accent-blue { color: var(--accent-blue); }
+.text-accent-emerald { color: var(--accent-emerald); }
+.text-accent-amber { color: var(--accent-amber); }
+.text-accent-coral { color: var(--accent-coral); }
+.text-accent-violet { color: var(--accent-violet); }
+.text-accent-cyan { color: var(--accent-cyan); }
+.text-accent-rose { color: var(--accent-rose); }
+
+/* Legacy Accent Colors */
+.text-accent-red { color: var(--color-accent-red); }
+.text-accent-gold { color: var(--color-accent-gold); }
+.text-accent-purple { color: var(--color-accent-purple); }
+.text-accent-green { color: var(--color-accent-green); }
+.text-accent-orange { color: var(--color-accent-orange); }
+
+/* ============================================
+   GRADIENT TEXT
+   ============================================ */
+.text-gradient-blue-purple {
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-emerald-cyan {
+  background: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-amber-coral {
+  background: linear-gradient(135deg, var(--accent-amber) 0%, var(--accent-coral) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   TEXT STROKE (Outline Effect)
+   ============================================ */
+.text-stroke-white {
+  -webkit-text-stroke: 2px white;
+  color: transparent;
+}
+
+.text-stroke-accent {
+  -webkit-text-stroke: 2px var(--accent-blue);
+  color: transparent;
+}
+
+/* ============================================
+   SLIDE TYPOGRAPHY PRESETS
+   ============================================ */
+.slide-title {
+  font-family: var(--font-title);
+  font-size: var(--text-display-lg);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.slide-subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.slide-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+}
+
+.slide-kpi {
+  font-family: var(--font-title);
+  font-size: var(--text-display-xl);
+  font-weight: 900;
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tighter);
+}
+
+.slide-kpi-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

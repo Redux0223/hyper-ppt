@@ -1,0 +1,558 @@
+
+ * ▐▛███▜▌ *   Claude Code v2.0.76
+* ▝▜█████▛▘ *  Opus 4.5 · API Usage Billing
+ *  ▘▘ ▝▝  *   F:\sortings\other works\internship\ppt\React\module_latest
+
+  Welcome to Opus 4.5
+══════════════════ Conversation compacted · ctrl+o for history ═════════════════
+
+● Based on the research findings, I need to update the plan file with a comprehensive system optimization strategy. Let me read the current plan and update it.
+
+● Reading Plan(C:\Users\mrliu\.claude\plans\stateful-discovering-feigenbaum.md)
+  ⎿  Read 189 lines
+
+● Now I'll update the plan file with the comprehensive systematic optimization strategy based on the research findings:
+
+● Updated plan
+  ⎿  /plan to preview
+
+● 计划文件已更新完成，包含两部分：
+
+  Part A: 当前4个问题修复 (已有)
+  - 页面切换闪屏 → 统一 Tween 350ms
+  - 首页文字显示 → 移除 bg-white 硬编码
+  - 布局不协调 → 统一布局规则
+  - 数字动画 → 轮盘滚动效果
+
+  Part B: 系统性优化方案 (新增)
+
+  | 优化方案             | 核心改动                              | 预计效果       |
+  |----------------------|---------------------------------------|----------------|
+  | Prompt 三层架构      | 1400行 → 500行，关键规则占比 7% → 40% | 减少信息过载   |
+  | Context Pack 模块化  | 1255行单文件 → 模块化目录             | 按需加载       |
+  | Validator + Reviewer | 新增质量检查环节                      | 自动检测违规   |
+  | Golden Examples      | 10个黄金模板                          | 提升输出一致性 |
+
+  实施优先级：
+  - P0: 当前问题修复 (立即)
+  - P1: Prompt + Context Pack 优化
+  - P2: Validator + Golden Examples
+  - P3: Reviewer Agent (可选)
+  ⎿  User rejected Claude's plan:
+     ╭─────────────────────────────────────────────────────────────────────────╮
+     │ PPT 系统优化计划                                                        │
+     │                                                                         │
+     │ 问题清单                                                                │
+     │                                                                         │
+     │ | #   | 问题                   | 根本原因                               │
+     │        | 状态      |                                                    │
+     │ |-----|------------------------|----------------------------------------│
+     │ -------|-----------|                                                    │
+     │ | 1   | 首页文字与白色背景融合 | SlideWrapper bg-white 硬编码 + z-index │
+     │ 混乱   | ✅ 已定位 |                                                    │
+     │ | 2   | 数字动画只有渐变       | AnimatedNumber 只用                    │
+     │ opacity+scale，无轮盘效果 | ✅ 已定位 |                                 │
+     │ | 3   | 页面布局不协调         | justify-center + mb-* 破坏视觉平衡     │
+     │        | ✅ 已定位 |                                                    │
+     │ | 4   | 页面切换闪屏           | Spring(800ms) vs Opacity(250ms)        │
+     │ 时间不同步    | ✅ 已定位 |                                             │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 调研结果详情                                                            │
+     │                                                                         │
+     │ 问题1：首页文字展示不清晰                                               │
+     │                                                                         │
+     │ 关键文件: src/components/SlideWrapper.tsx, src/routes/slide_1.tsx       │
+     │                                                                         │
+     │ 根本原因:                                                               │
+     │ 1. SlideWrapper 硬编码 bg-white (第15行)                                │
+     │ <div className={`... bg-white ${className}`}>                           │
+     │ 1. slide_1 传入 bg-slate-950 可能被覆盖                                 │
+     │ 2. z-index 层级混乱                                                     │
+     │   - 背景装饰元素无显式 z-index                                          │
+     │   - 主内容区 z-10，但背景 blur 滤镜可能向上传播                         │
+     │ 3. 渐变文字对比度不足                                                   │
+     │   - from-white via-blue-100 to-cyan-200 在深色背景对比度低              │
+     │ 4. AnimatedText 初始 blur                                               │
+     │   - 第32行: filter: 'blur(10px)' 初始模糊                               │
+     │                                                                         │
+     │ 修复方案:                                                               │
+     │ - SlideWrapper 移除硬编码 bg-white                                      │
+     │ - 背景装饰显式设置 z-0，内容区 z-10                                     │
+     │ - 文字改为纯白或添加 text-shadow                                        │
+     │ - 减少/移除初始 blur 动画                                               │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 问题2：数字动画效果                                                     │
+     │                                                                         │
+     │ 关键文件: src/components/AnimatedText.tsx (AnimatedNumber 组件)         │
+     │                                                                         │
+     │ 当前实现:                                                               │
+     │ initial={{ opacity: 0, scale: 0.5 }}                                    │
+     │ animate={{ opacity: 1, scale: 1 }}                                      │
+     │ // 仅淡入+缩放，无数字滚动                                              │
+     │                                                                         │
+     │ 目标效果: 老虎机式轮盘滚动                                              │
+     │                                                                         │
+     │ 修复方案: 使用 Framer Motion 的 useMotionValue + useSpring              │
+     │ - 新建 AnimatedNumberWheel 组件                                         │
+     │ - 垂直堆叠 0-9 十个数字                                                 │
+     │ - useTransform 计算 Y 轴位移                                            │
+     │ - useSpring 实现弹簧物理动画                                            │
+     │ - 保持向后兼容，新增 useWheelEffect 参数                                │
+     │                                                                         │
+     │ 核心算法:                                                               │
+     │ let y = useTransform(mv, (latest) => {                                  │
+     │   let offset = (10 + targetDigit - (latest % 10)) % 10                  │
+     │   let displacement = offset * digitHeight                               │
+     │   if (offset > 5) displacement -= 10 * digitHeight  // 最短路径         │
+     │   return displacement                                                   │
+     │ })                                                                      │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 问题3：页面布局不协调                                                   │
+     │                                                                         │
+     │ 关键文件: src/routes/slide_4.tsx, slide_5.tsx, slide_7.tsx              │
+     │                                                                         │
+     │ 问题分析:                                                               │
+     │                                                                         │
+     │ | Slide | 问题       | 原因                                |            │
+     │ |-------|------------|-------------------------------------|            │
+     │ | 4     | 内容靠上   | justify-center + mb-12 破坏视觉中心 |            │
+     │ | 5     | 图表过大   | 雷达图 height=280px 超出 220px 限制 |            │
+     │ | 5     | 两栏不对称 | items-start 导致顶对齐              |            │
+     │ | 7     | KPI 右偏   | flex-wrap 在宽屏留大量右侧空白      |            │
+     │                                                                         │
+     │ 修复方案:                                                               │
+     │ - 统一采用 items-center 替代 items-start                                │
+     │ - 图表高度改为 200-220px                                                │
+     │ - 添加 max-w-6xl mx-auto 限制内容最大宽度                               │
+     │ - 标题区固定 pt-20，内容区 flex-1                                       │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 问题4：页面切换闪屏                                                     │
+     │                                                                         │
+     │ 关键文件: src/routes/__root.tsx                                         │
+     │                                                                         │
+     │ 当前配置:                                                               │
+     │ const pageVariants = {                                                  │
+     │   animate: {                                                            │
+     │     transition: {                                                       │
+     │       x: { type: 'spring', stiffness: 260, damping: 30 },  // ~800ms    │
+     │       opacity: { duration: 0.25 }  // 250ms                             │
+     │     }                                                                   │
+     │   }                                                                     │
+     │ }                                                                       │
+     │ <AnimatePresence mode="wait">  // 等待退出完成才进入                    │
+     │                                                                         │
+     │ 问题:                                                                   │
+     │ - Spring 动画 ~800ms，Opacity 仅 250ms → 不同步                         │
+     │ - mode="wait" 导致总切换时间 1.6s（退出800ms + 进入800ms）              │
+     │ - 推荐切换时间：300-400ms                                               │
+     │                                                                         │
+     │ 修复方案:                                                               │
+     │ - 改用统一的 Tween 动画，duration: 350ms                                │
+     │ - 使用 easing: [0.16, 1, 0.3, 1] (快出慢入)                             │
+     │ - mode="wait" 改为 mode="popLayout" 或保持但缩短时长                    │
+     │ - 可选：添加 crossfade 效果                                             │
+     │                                                                         │
+     │ 推荐配置:                                                               │
+     │ const pageVariants = {                                                  │
+     │   initial: (direction) => ({                                            │
+     │     x: direction > 0 ? '100%' : '-100%',                                │
+     │     opacity: 0,                                                         │
+     │   }),                                                                   │
+     │   animate: {                                                            │
+     │     x: 0,                                                               │
+     │     opacity: 1,                                                         │
+     │     transition: {                                                       │
+     │       duration: 0.35,                                                   │
+     │       ease: [0.16, 1, 0.3, 1]  // 统一 easing                           │
+     │     }                                                                   │
+     │   },                                                                    │
+     │   exit: (direction) => ({                                               │
+     │     x: direction < 0 ? '100%' : '-100%',                                │
+     │     opacity: 0,                                                         │
+     │     transition: {                                                       │
+     │       duration: 0.3,                                                    │
+     │       ease: [0.16, 1, 0.3, 1]                                           │
+     │     }                                                                   │
+     │   })                                                                    │
+     │ }                                                                       │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 实施计划                                                                │
+     │                                                                         │
+     │ Phase 1: 修复页面切换闪屏（优先级最高）                                 │
+     │                                                                         │
+     │ 1. 修改 __root.tsx 动画配置                                             │
+     │ 2. Spring → Tween，统一 350ms                                           │
+     │ 3. 测试切换流畅度                                                       │
+     │                                                                         │
+     │ Phase 2: 修复首页文字显示                                               │
+     │                                                                         │
+     │ 1. 修改 SlideWrapper 移除 bg-white                                      │
+     │ 2. 优化 slide_1 的 z-index 层级                                         │
+     │ 3. 调整文字颜色/添加阴影                                                │
+     │                                                                         │
+     │ Phase 3: 优化布局                                                       │
+     │                                                                         │
+     │ 1. 统一 slide_4/5/7 的布局规则                                          │
+     │ 2. 限制图表高度                                                         │
+     │ 3. 添加内容居中约束                                                     │
+     │                                                                         │
+     │ Phase 4: 实现轮盘数字动画                                               │
+     │                                                                         │
+     │ 1. 新建 AnimatedNumberWheel 组件                                        │
+     │ 2. 实现核心滚动算法                                                     │
+     │ 3. 逐步替换关键数字                                                     │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 待修改文件清单                                                          │
+     │                                                                         │
+     │ | 文件                            | 修改内容               |            │
+     │ |---------------------------------|------------------------|            │
+     │ | src/routes/__root.tsx           | 页面切换动画配置       |            │
+     │ | src/components/SlideWrapper.tsx | 移除 bg-white 硬编码   |            │
+     │ | src/components/AnimatedText.tsx | 新增轮盘动画组件       |            │
+     │ | src/routes/slide_1.tsx          | z-index 层级、文字颜色 |            │
+     │ | src/routes/slide_4.tsx          | 布局调整               |            │
+     │ | src/routes/slide_5.tsx          | 布局调整、图表高度     |            │
+     │ | src/routes/slide_7.tsx          | 布局调整               |            │
+     │                                                                         │
+     │ ---                                                                     │
+     │ Part B: 系统性优化方案 (一劳永逸)                                       │
+     │                                                                         │
+     │ 目标：从根本上优化系统架构，防止同类问题再次发生                        │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 问题根因分析                                                            │
+     │                                                                         │
+     │ | 问题类型       | 根本原因                        | 系统性解决方案     │
+     │           |                                                             │
+     │ |----------------|---------------------------------|--------------------│
+     │ ----------|                                                             │
+     │ | 布局混乱       | Worker 规则太多，关键规则被稀释 | Prompt 分层 +      │
+     │ 机器可验证规则 |                                                        │
+     │ | 样式不一致     | 设计系统未强制约束              | Design Tokens +    │
+     │ Validator    |                                                          │
+     │ | 文件路径错误   | SDK 远程执行环境不同            | 相对路径强制 +     │
+     │ 本地回写      |                                                         │
+     │ | 内容质量不稳定 | 无质量检查环节                  | Reviewer Agent +   │
+     │ 自动化验证  |                                                           │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 优化方案 1: Prompt 工程优化                                             │
+     │                                                                         │
+     │ 当前问题                                                                │
+     │                                                                         │
+     │ - Worker prompt 1400+ 行，信息过载                                      │
+     │ - 关键规则仅占 7%，被大量参考资料稀释                                   │
+     │ - page_toolkit 单独占 750 行 (50%+)                                     │
+     │ - 设计哲学重复出现 3 次                                                 │
+     │                                                                         │
+     │ 优化方案: 三层架构                                                      │
+     │                                                                         │
+     │ ┌─────────────────────────────────────────────────────┐                 │
+     │ │  Layer 1: System Prompt (~300 words)                │                 │
+     │ │  - 角色定义: "顶级 React + 动效设计师"               │                │
+     │ │  - 核心约束: 5 条黄金规则                            │                │
+     │ │  - 输出格式: TSX + TanStack Router                  │                 │
+     │ └─────────────────────────────────────────────────────┘                 │
+     │                         ↓                                               │
+     │ ┌─────────────────────────────────────────────────────┐                 │
+     │ │  Layer 2: Task Prompt (~500 words)                  │                 │
+     │ │  - 本页蓝图 JSON (Architect 输出)                   │                 │
+     │ │  - 设计系统 Tokens (颜色/字体/动效)                 │                 │
+     │ │  - 页面类型专属指令 (cover/hook/problem...)         │                 │
+     │ │  - 组件选择清单 (仅本页需要的组件)                  │                 │
+     │ └─────────────────────────────────────────────────────┘                 │
+     │                         ↓                                               │
+     │ ┌─────────────────────────────────────────────────────┐                 │
+     │ │  Layer 3: Reference (按需加载)                      │                 │
+     │ │  - 组件 API 文档 (Read 工具按需读取)                │                 │
+     │ │  - 动效预设目录 (仅在复杂动效时引用)                │                 │
+     │ │  - Golden Example 模板 (同类型页面参考)             │                 │
+     │ └─────────────────────────────────────────────────────┘                 │
+     │                                                                         │
+     │ 关键改动                                                                │
+     │                                                                         │
+     │ | 改动项        | 当前     | 优化后     | 效果     |                    │
+     │ |---------------|----------|------------|----------|                    │
+     │ | Prompt 总长度 | 1400+ 行 | ~500 行    | -65%     |                    │
+     │ | 关键规则占比  | 7%       | 40%+       | +5x      |                    │
+     │ | page_toolkit  | 全量内嵌 | 按需引用   | 减少干扰 |                    │
+     │ | 组件 API      | 全量内嵌 | 模块化文件 | 按需加载 |                    │
+     │                                                                         │
+     │ 实施步骤                                                                │
+     │                                                                         │
+     │ - 创建 prompts/system_prompt.md (~300 words)                            │
+     │ - 创建 prompts/task_templates/{slide_type}.md (10 个类型)               │
+     │ - 拆分 context_pack.json 为模块化文件                                   │
+     │ - 修改 run_ppt_generation.py 动态组装 prompt                            │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 优化方案 2: Context Pack 模块化                                         │
+     │                                                                         │
+     │ 当前问题                                                                │
+     │                                                                         │
+     │ - 1255 行 单一 JSON 文件                                                │
+     │ - page_toolkit 占 750 行，大部分 Worker 用不到                          │
+     │ - 关键规则 (layout_rules, design_philosophy) 被淹没                     │
+     │ - 规则是散文描述，无法机器验证                                          │
+     │                                                                         │
+     │ 优化方案: 模块化结构                                                    │
+     │                                                                         │
+     │ context/                                                                │
+     │ ├── core.json                    # (~200 行) 始终加载                   │
+     │ │   ├── project_info             # 项目基本信息                         │
+     │ │   ├── design_tokens            # Architect 生成的设计令牌             │
+     │ │   └── critical_rules           # 5 条黄金规则                         │
+     │ │                                                                       │
+     │ ├── components/                  # 按需加载                             │
+     │ │   ├── layout.json              # SlideWrapper, AnimatedText,          │
+     │ AnimatedList                                                            │
+     │ │   ├── charts.json              # 所有图表组件 API                     │
+     │ │   ├── 3d.json                  # Model3DShowcase, Scene3DDeco         │
+     │ │   └── images.json              # HeroImage, ImageContentSplit         │
+     │ │                                                                       │
+     │ ├── design/                                                             │
+     │ │   ├── tokens.json              # 颜色/字体/间距 (机器可读)            │
+     │ │   ├── rules.json               # 布局规则 (机器可验证)                │
+     │ │   └── forbidden.json           # 禁止模式清单                         │
+     │ │                                                                       │
+     │ ├── motion/                                                             │
+     │ │   ├── presets_summary.json     # 精简版 (~50 行)                      │
+     │ │   └── full_catalog.json        # 完整版 (按需)                        │
+     │ │                                                                       │
+     │ └── templates/                   # Golden Examples                      │
+     │     ├── slide_cover.tsx          # 封面页模板                           │
+     │     ├── slide_hook.tsx           # 钩子页模板                           │
+     │     ├── slide_problem.tsx        # 痛点页模板                           │
+     │     └── ... (10 个类型)                                                 │
+     │                                                                         │
+     │ 机器可验证规则 (rules.json)                                             │
+     │                                                                         │
+     │ {                                                                       │
+     │   "layout": {                                                           │
+     │     "page_padding": {                                                   │
+     │       "min": "px-16",                                                   │
+     │       "forbidden": ["px-8", "px-12", "py-8", "py-12"]                   │
+     │     },                                                                  │
+     │     "max_columns": 3,                                                   │
+     │     "max_items_per_column": 4,                                          │
+     │     "chart_height": {                                                   │
+     │       "min": 180,                                                       │
+     │       "max": 220                                                        │
+     │     }                                                                   │
+     │   },                                                                    │
+     │   "typography": {                                                       │
+     │     "min_font_size": "text-sm",                                         │
+     │     "forbidden": ["text-xs"]                                            │
+     │   },                                                                    │
+     │   "forbidden_patterns": [                                               │
+     │     "bg-white/80",                                                      │
+     │     "bg-gray-100",                                                      │
+     │     "bg-slate-100",                                                     │
+     │     "rounded shadow border"                                             │
+     │   ]                                                                     │
+     │ }                                                                       │
+     │                                                                         │
+     │ 实施步骤                                                                │
+     │                                                                         │
+     │ - 创建 context/ 目录结构                                                │
+     │ - 拆分 context_pack.json 到各模块                                       │
+     │ - 创建 rules.json 机器可验证规则                                        │
+     │ - 创建 10 个 Golden Example 模板                                        │
+     │ - 修改 Worker 逻辑按需加载模块                                          │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 优化方案 3: 多 Agent 架构增强                                           │
+     │                                                                         │
+     │ 当前架构问题                                                            │
+     │                                                                         │
+     │ - 无质量检查环节，生成即最终输出                                        │
+     │ - 文件路径问题依赖运行时修复                                            │
+     │ - 样式/布局问题需要人工发现                                             │
+     │                                                                         │
+     │ 优化方案: 增加 Reviewer + Validator                                     │
+     │                                                                         │
+     │ ┌─────────────────────────────────────────────────────────────┐         │
+     │ │                    增强版 Generation Pipeline                │        │
+     │ ├─────────────────────────────────────────────────────────────┤         │
+     │ │                                                              │        │
+     │ │  Phase 1: Architect Agent (不变)                            │         │
+     │ │  ┌─────────────────────────────────────┐                    │         │
+     │ │  │  输入: 用户主题                       │                    │       │
+     │ │  │  输出: blueprint_output.json         │                    │        │
+     │ │  └─────────────────────────────────────┘                    │         │
+     │ │                         │                                    │        │
+     │ │                         ▼                                    │        │
+     │ │  Phase 2: 10 Worker Agents (并行, 优化后)                    │        │
+     │ │  ┌─────┐ ┌─────┐ ┌─────┐ ┌─────┐ ┌─────┐                    │         │
+     │ │  │ W1  │ │ W2  │ │ W3  │ │ W4  │ │ W5  │  ...               │         │
+     │ │  └──┬──┘ └──┬──┘ └──┬──┘ └──┬──┘ └──┬──┘                    │         │
+     │ │     │       │       │       │       │                        │        │
+     │ │     ▼       ▼       ▼       ▼       ▼                        │        │
+     │ │  slide_1  slide_2  slide_3  slide_4  slide_5  ...           │         │
+     │ │                         │                                    │        │
+     │ │                         ▼                                    │        │
+     │ │  Phase 3: Validator Script (新增, 自动化)                    │        │
+     │ │  ┌─────────────────────────────────────┐                    │         │
+     │ │  │  - 检查禁止模式 (forbidden_patterns) │                    │        │
+     │ │  │  - 验证布局规则 (rules.json)         │                    │        │
+     │ │  │  - 检查文件完整性                     │                    │       │
+     │ │  │  输出: validation_report.json        │                    │        │
+     │ │  └─────────────────────────────────────┘                    │         │
+     │ │                         │                                    │        │
+     │ │                         ▼                                    │        │
+     │ │  Phase 4: Reviewer Agent (新增, 可选)                        │        │
+     │ │  ┌─────────────────────────────────────┐                    │         │
+     │ │  │  输入: 验证报告 + 问题文件            │                    │       │
+     │ │  │  任务: 修复违规问题                   │                    │       │
+     │ │  │  输出: 修复后的 slide_X.tsx          │                    │        │
+     │ │  └─────────────────────────────────────┘                    │         │
+     │ │                                                              │        │
+     │ └─────────────────────────────────────────────────────────────┘         │
+     │                                                                         │
+     │ Validator Script (Python)                                               │
+     │                                                                         │
+     │ # scripts/validate_slides.py                                            │
+     │ def validate_slide(file_path: Path) -> ValidationResult:                │
+     │     content = file_path.read_text()                                     │
+     │     errors = []                                                         │
+     │                                                                         │
+     │     # 1. 检查禁止模式                                                   │
+     │     forbidden = ["bg-white/80", "bg-gray-100", "text-xs"]               │
+     │     for pattern in forbidden:                                           │
+     │         if pattern in content:                                          │
+     │             errors.append(f"禁止模式: {pattern}")                       │
+     │                                                                         │
+     │     # 2. 检查布局规则                                                   │
+     │     if "px-8" in content or "px-12" in content:                         │
+     │         errors.append("间距不足: 必须使用 px-16+")                      │
+     │                                                                         │
+     │     # 3. 检查图表高度                                                   │
+     │     height_match = re.search(r'height[=:](\d+)', content)               │
+     │     if height_match and int(height_match.group(1)) > 220:               │
+     │         errors.append(f"图表过高: {height_match.group(1)}px > 220px")   │
+     │                                                                         │
+     │     return ValidationResult(file_path, errors)                          │
+     │                                                                         │
+     │ Reviewer Agent Prompt                                                   │
+     │                                                                         │
+     │ ## 任务: 修复 Slide 违规问题                                            │
+     │                                                                         │
+     │ 验证报告显示以下问题:                                                   │
+     │ {validation_errors}                                                     │
+     │                                                                         │
+     │ 请修复这些问题:                                                         │
+     │ 1. 替换禁止的样式模式                                                   │
+     │ 2. 调整布局间距                                                         │
+     │ 3. 限制图表高度                                                         │
+     │                                                                         │
+     │ 使用 Edit 工具修改文件，每次修改一个问题。                              │
+     │                                                                         │
+     │ 实施步骤                                                                │
+     │                                                                         │
+     │ - 创建 scripts/validate_slides.py                                       │
+     │ - 创建 context/design/forbidden.json                                    │
+     │ - 在 run_ppt_generation.py 中集成 Validator                             │
+     │ - 实现 Reviewer Agent (可选，按需启用)                                  │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 优化方案 4: Golden Examples 系统                                        │
+     │                                                                         │
+     │ 目的                                                                    │
+     │                                                                         │
+     │ 为每种页面类型提供"黄金模板"，Worker 可参考生成高质量输出               │
+     │                                                                         │
+     │ 模板结构                                                                │
+     │                                                                         │
+     │ context/templates/                                                      │
+     │ ├── slide_cover.tsx      # 封面页: HeroImage + 大标题                   │
+     │ ├── slide_hook.tsx       # 钩子页: AnimatedNumber + AreaChart           │
+     │ ├── slide_problem.tsx    # 痛点页: 左右分栏 + BarChart                  │
+     │ ├── slide_insight.tsx    # 洞察页: 核心洞察 + PieChart                  │
+     │ ├── slide_solution.tsx   # 方案页: 3步路径 + LineChart                  │
+     │ ├── slide_product.tsx    # 产品页: Model3DShowcase + 功能列表           │
+     │ ├── slide_proof.tsx      # 证据页: AnimatedNumber + 对比图              │
+     │ ├── slide_roadmap.tsx    # 路线图: 时间线 + 4节点                       │
+     │ ├── slide_team.tsx       # 团队页: 2-3人 + 头像                         │
+     │ └── slide_cta.tsx        # 行动页: CTA按钮 + 联系方式                   │
+     │                                                                         │
+     │ Golden Example 要求                                                     │
+     │                                                                         │
+     │ - 体现所有设计规范 (间距/字体/动效)                                     │
+     │ - 无禁止模式                                                            │
+     │ - 布局协调，视觉居中                                                    │
+     │ - 动效丰富但不过度                                                      │
+     │                                                                         │
+     │ 实施步骤                                                                │
+     │                                                                         │
+     │ - 从现有最佳 slide 提取模板                                             │
+     │ - 手动优化模板符合所有规范                                              │
+     │ - 修改 Worker prompt 引用对应模板                                       │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 实施优先级                                                              │
+     │                                                                         │
+     │ | 阶段     | 内容                | 优先级 | 预计效果     |              │
+     │ |----------|---------------------|--------|--------------|              │
+     │ | Phase A  | 当前4个问题修复     | P0     | 立即可见     |              │
+     │ | Phase B1 | Prompt 三层架构     | P1     | 减少65%内容  |              │
+     │ | Phase B2 | Context Pack 模块化 | P1     | 按需加载     |              │
+     │ | Phase B3 | Validator 脚本      | P2     | 自动检测违规 |              │
+     │ | Phase B4 | Golden Examples     | P2     | 提升输出质量 |              │
+     │ | Phase B5 | Reviewer Agent      | P3     | 自动修复     |              │
+     │                                                                         │
+     │ ---                                                                     │
+     │ 修改文件清单 (完整)                                                     │
+     │                                                                         │
+     │ Part A: 当前问题修复                                                    │
+     │                                                                         │
+     │ | 文件                            | 修改内容               |            │
+     │ |---------------------------------|------------------------|            │
+     │ | src/routes/__root.tsx           | 页面切换动画配置       |            │
+     │ | src/components/SlideWrapper.tsx | 移除 bg-white 硬编码   |            │
+     │ | src/components/AnimatedText.tsx | 新增轮盘动画组件       |            │
+     │ | src/routes/slide_1.tsx          | z-index 层级、文字颜色 |            │
+     │ | src/routes/slide_4.tsx          | 布局调整               |            │
+     │ | src/routes/slide_5.tsx          | 布局调整、图表高度     |            │
+     │ | src/routes/slide_7.tsx          | 布局调整               |            │
+     │                                                                         │
+     │ Part B: 系统性优化                                                      │
+     │                                                                         │
+     │ | 文件/目录                     | 修改内容                    |         │
+     │ |-------------------------------|-----------------------------|         │
+     │ | prompts/system_prompt.md      | 新建: 核心 System Prompt    |         │
+     │ | prompts/task_templates/       | 新建: 10 个类型模板         |         │
+     │ | context/core.json             | 新建: 核心配置              |         │
+     │ | context/components/           | 新建: 组件 API 模块         |         │
+     │ | context/design/rules.json     | 新建: 机器可验证规则        |         │
+     │ | context/design/forbidden.json | 新建: 禁止模式清单          |         │
+     │ | context/templates/            | 新建: 10 个 Golden Examples |         │
+     │ | scripts/validate_slides.py    | 新建: 验证脚本              |         │
+     │ | scripts/run_ppt_generation.py | 修改: 集成新架构            |         │
+     │ | context_pack.json             | 废弃: 拆分到模块            |         │
+     │                                                                         │
+     │                                                                         │
+     │                                                                         │
+     │                                                                         │
+     ╰─────────────────────────────────────────────────────────────────────────╯
+
+> 请你按照以上，撰写一份完整、详细、标准、专业的spec.md，暂时不要修改代码 
+
+> continue 
+
+● 我来为你撰写一份完整、专业的 spec.md 规范文档。
+  ⎿  Interrupted · What should Claude do instead?
+
+> /compact 
+  ⎿  Error: Compaction canceled.
+
+> /chrome 
+  ⎿  (no content)
+
+
+

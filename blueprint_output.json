@@ -1,0 +1,490 @@
+{
+  "global_style": {
+    "base_theme": "dark_premium",
+    "accent_color": "#3b82f6",
+    "typography_mode": "editorial"
+  },
+  "typography_selection": {
+    "display_font": "Playfair Display",
+    "title_font": "Cormorant Garamond",
+    "body_font": "DM Sans",
+    "chinese_font": "Noto Serif SC",
+    "mono_font": "JetBrains Mono",
+    "rationale": "为智能办公平台选择高端优雅的字体组合，衬线字体传达专业信任感"
+  },
+  "global_budgets": {
+    "color_budget_total": 3,
+    "decor_budget_max": 2,
+    "motion_budget_max": 6,
+    "loop_animation_allowed": false
+  },
+  "theme_config": {
+    "mode": "dark",
+    "colors": {
+      "bg": {
+        "base": "#09090B",
+        "raised": "#18181B",
+        "elevated": "#27272A",
+        "surface": "#3F3F46"
+      },
+      "text": {
+        "primary": "#FAFAFA",
+        "secondary": "#A1A1AA",
+        "muted": "#71717A",
+        "disabled": "#52525B"
+      },
+      "accent": {
+        "blue": "#60A5FA",
+        "emerald": "#34D399",
+        "amber": "#D4A574",
+        "coral": "#FB923C",
+        "violet": "#A78BFA",
+        "cyan": "#22D3EE",
+        "rose": "#FB7185",
+        "primary": "#3b82f6"
+      },
+      "semantic": {
+        "success": "#4ADE80",
+        "warning": "#FBBF24",
+        "error": "#F87171",
+        "info": "#60A5FA"
+      },
+      "chart": {
+        "axis": "#71717A",
+        "grid": "#3F3F46",
+        "tooltip": "#27272A",
+        "colors": [
+          "#3b82f6",
+          "#34d399",
+          "#fbbf24",
+          "#a78bfa",
+          "#22d3ee",
+          "#fb7185"
+        ]
+      },
+      "glass": {
+        "bg": "rgba(255, 255, 255, 0.05)",
+        "border": "rgba(255, 255, 255, 0.1)",
+        "shadow": "rgba(0, 0, 0, 0.3)"
+      }
+    }
+  },
+  "slides": [
+    {
+      "index": 1,
+      "type": "cover",
+      "title": "智能办公平台",
+      "subtitle": "重新定义企业协作方式",
+      "bullets": [],
+      "data_points": [],
+      "image_query": "futuristic smart office workspace holographic interface",
+      "freedom_level": "high",
+      "creative_guidance": {
+        "mood": "dramatic",
+        "allow_asymmetric": true,
+        "motion_intensity": "medium"
+      },
+      "visual_intent": "dramatic",
+      "layout_contract": {
+        "hero_ratio": 0.6,
+        "density": 0.2,
+        "structure": "single_hero"
+      },
+      "anchor_type": "3d",
+      "3d_element": {
+        "theme": "smart-office"
+      },
+      "allowed_component_families": [
+        "3D",
+        "Typography"
+      ]
+    },
+    {
+      "index": 2,
+      "type": "hook",
+      "title": "办公效率革命已来临",
+      "subtitle": "传统办公正在被颠覆",
+      "bullets": [
+        "员工每天浪费2.5小时在低效沟通",
+        "73%的企业面临协作工具碎片化",
+        "远程办公成为新常态"
+      ],
+      "data_points": [
+        {
+          "label": "效率损失",
+          "value": 65,
+          "unit": "%"
+        }
+      ],
+      "image_query": null,
+      "freedom_level": "medium",
+      "creative_guidance": {
+        "mood": "dramatic",
+        "allow_asymmetric": true,
+        "motion_intensity": "high"
+      },
+      "visual_intent": "dramatic",
+      "layout_contract": {
+        "hero_ratio": 0.55,
+        "density": 0.3,
+        "structure": "single_hero"
+      },
+      "anchor_type": "big_number",
+      "allowed_component_families": [
+        "Typography",
+        "Charts"
+      ],
+      "3d_element": null
+    },
+    {
+      "index": 3,
+      "type": "problem",
+      "title": "企业协作三大痛点",
+      "subtitle": "阻碍高效办公的核心问题",
+      "bullets": [
+        "工具分散：平均使用8+款办公软件",
+        "信息孤岛：跨部门协作效率低下",
+        "流程繁琐：审批周期长达3-5天"
+      ],
+      "data_points": [
+        {
+          "label": "工具数量",
+          "value": 8
+        },
+        {
+          "label": "协作效率",
+          "value": 35,
+          "unit": "%"
+        },
+        {
+          "label": "审批天数",
+          "value": 4
+        }
+      ],
+      "image_query": "frustrated office worker multiple screens chaos",
+      "freedom_level": "constrained",
+      "creative_guidance": {
+        "mood": "editorial",
+        "allow_asymmetric": false,
+        "motion_intensity": "low"
+      },
+      "visual_intent": "data_heavy",
+      "layout_contract": {
+        "hero_ratio": 0.5,
+        "density": 0.4,
+        "structure": "two_column"
+      },
+      "anchor_type": "chart",
+      "allowed_component_families": [
+        "Charts",
+        "Typography"
+      ],
+      "data_viz_spec": {
+        "chart_type": "bar",
+        "emphasize": "工具数量",
+        "unit": "个",
+        "annotation": "企业平均使用8款以上办公软件"
+      },
+      "3d_element": null
+    },
+    {
+      "index": 4,
+      "type": "insight",
+      "title": "AI驱动的一体化解决方案",
+      "subtitle": "智能整合改变一切",
+      "bullets": [
+        "统一入口：一个平台覆盖全场景",
+        "智能推荐：AI预判用户需求",
+        "自动化流程：减少80%重复操作"
+      ],
+      "data_points": [
+        {
+          "label": "效率提升",
+          "value": 280,
+          "unit": "%"
+        },
+        {
+          "label": "成本降低",
+          "value": 45,
+          "unit": "%"
+        }
+      ],
+      "image_query": null,
+      "freedom_level": "medium",
+      "creative_guidance": {
+        "mood": "minimal",
+        "allow_asymmetric": true,
+        "motion_intensity": "medium"
+      },
+      "visual_intent": "data_heavy",
+      "layout_contract": {
+        "hero_ratio": 0.5,
+        "density": 0.35,
+        "structure": "two_column"
+      },
+      "anchor_type": "big_number",
+      "allowed_component_families": [
+        "Charts",
+        "Typography"
+      ],
+      "data_viz_spec": {
+        "chart_type": "area",
+        "emphasize": "效率提升",
+        "unit": "%",
+        "annotation": "客户实际效率提升数据"
+      },
+      "3d_element": null
+    },
+    {
+      "index": 5,
+      "type": "solution",
+      "title": "三步实现智能办公",
+      "subtitle": "简单部署，快速见效",
+      "bullets": [
+        "第一步：云端部署，即开即用",
+        "第二步：智能迁移，无缝对接现有系统",
+        "第三步：AI赋能，持续优化工作流"
+      ],
+      "data_points": [],
+      "image_query": "clean modern office interface dashboard minimal",
+      "freedom_level": "medium",
+      "creative_guidance": {
+        "mood": "minimal",
+        "allow_asymmetric": false,
+        "motion_intensity": "low"
+      },
+      "visual_intent": "minimal",
+      "layout_contract": {
+        "hero_ratio": 0.45,
+        "density": 0.4,
+        "structure": "two_column"
+      },
+      "anchor_type": "image",
+      "allowed_component_families": [
+        "Images",
+        "Typography"
+      ],
+      "3d_element": null
+    },
+    {
+      "index": 6,
+      "type": "product",
+      "title": "智能办公核心产品",
+      "subtitle": "一站式企业协作平台",
+      "bullets": [
+        "智能文档：AI辅助创作与协作",
+        "项目管理：可视化任务追踪",
+        "即时通讯：安全高效的企业沟通"
+      ],
+      "data_points": [],
+      "image_query": "smart office platform 3d interface floating screens",
+      "freedom_level": "high",
+      "creative_guidance": {
+        "mood": "dramatic",
+        "allow_asymmetric": true,
+        "motion_intensity": "high"
+      },
+      "visual_intent": "product_hero",
+      "layout_contract": {
+        "hero_ratio": 0.6,
+        "density": 0.3,
+        "structure": "single_hero"
+      },
+      "anchor_type": "3d",
+      "3d_element": {
+        "theme": "smart-office"
+      },
+      "allowed_component_families": [
+        "3D",
+        "Typography",
+        "Images"
+      ]
+    },
+    {
+      "index": 7,
+      "type": "proof",
+      "title": "客户成功案例",
+      "subtitle": "超过500家企业的选择",
+      "bullets": [
+        "某科技集团：效率提升320%",
+        "某金融机构：审批周期缩短85%",
+        "某制造企业：协作成本降低60%"
+      ],
+      "data_points": [
+        {
+          "label": "2022",
+          "value": 120
+        },
+        {
+          "label": "2023",
+          "value": 280
+        },
+        {
+          "label": "2024",
+          "value": 520
+        },
+        {
+          "label": "2025",
+          "value": 850
+        }
+      ],
+      "image_query": null,
+      "freedom_level": "constrained",
+      "creative_guidance": {
+        "mood": "editorial",
+        "allow_asymmetric": false,
+        "motion_intensity": "medium"
+      },
+      "visual_intent": "data_heavy",
+      "layout_contract": {
+        "hero_ratio": 0.55,
+        "density": 0.4,
+        "structure": "two_column"
+      },
+      "anchor_type": "chart",
+      "allowed_component_families": [
+        "Charts",
+        "Typography"
+      ],
+      "data_viz_spec": {
+        "chart_type": "line",
+        "emphasize": "2025",
+        "unit": "家企业",
+        "annotation": "客户数量持续增长"
+      },
+      "3d_element": null
+    },
+    {
+      "index": 8,
+      "type": "roadmap",
+      "title": "产品发展路线图",
+      "subtitle": "持续创新，引领未来",
+      "bullets": [
+        "Q1 2025：AI助手2.0上线",
+        "Q2 2025：跨平台深度整合",
+        "Q3 2025：企业知识图谱",
+        "Q4 2025：全球化部署"
+      ],
+      "data_points": [
+        {
+          "label": "Q1",
+          "value": 25
+        },
+        {
+          "label": "Q2",
+          "value": 50
+        },
+        {
+          "label": "Q3",
+          "value": 75
+        },
+        {
+          "label": "Q4",
+          "value": 100
+        }
+      ],
+      "image_query": null,
+      "freedom_level": "constrained",
+      "creative_guidance": {
+        "mood": "editorial",
+        "allow_asymmetric": false,
+        "motion_intensity": "low"
+      },
+      "visual_intent": "editorial",
+      "layout_contract": {
+        "hero_ratio": 0.5,
+        "density": 0.45,
+        "structure": "grid"
+      },
+      "anchor_type": "chart",
+      "allowed_component_families": [
+        "Charts",
+        "Typography"
+      ],
+      "data_viz_spec": {
+        "chart_type": "bar",
+        "emphasize": "Q4",
+        "unit": "%",
+        "annotation": "2025年产品里程碑"
+      },
+      "3d_element": null
+    },
+    {
+      "index": 9,
+      "type": "team",
+      "title": "专业团队",
+      "subtitle": "来自顶尖科技公司的精英",
+      "bullets": [
+        "核心成员来自BAT、微软、谷歌",
+        "平均10年+企业服务经验",
+        "获得多项国家级技术专利"
+      ],
+      "data_points": [
+        {
+          "label": "技术专家",
+          "value": 85
+        },
+        {
+          "label": "服务团队",
+          "value": 120
+        }
+      ],
+      "image_query": "professional tech team modern office portrait",
+      "freedom_level": "medium",
+      "creative_guidance": {
+        "mood": "minimal",
+        "allow_asymmetric": false,
+        "motion_intensity": "low"
+      },
+      "visual_intent": "minimal",
+      "layout_contract": {
+        "hero_ratio": 0.45,
+        "density": 0.3,
+        "structure": "grid"
+      },
+      "anchor_type": "image",
+      "allowed_component_families": [
+        "Images",
+        "Typography"
+      ],
+      "3d_element": null
+    },
+    {
+      "index": 10,
+      "type": "cta",
+      "title": "开启智能办公新时代",
+      "subtitle": "立即预约演示，体验未来办公",
+      "bullets": [
+        "免费试用30天",
+        "专属顾问一对一服务",
+        "7×24小时技术支持"
+      ],
+      "data_points": [
+        {
+          "label": "免费试用",
+          "value": 30,
+          "unit": "天"
+        }
+      ],
+      "image_query": "futuristic office call to action bright future",
+      "freedom_level": "high",
+      "creative_guidance": {
+        "mood": "dramatic",
+        "allow_asymmetric": true,
+        "motion_intensity": "high"
+      },
+      "visual_intent": "dramatic",
+      "layout_contract": {
+        "hero_ratio": 0.5,
+        "density": 0.2,
+        "structure": "single_hero"
+      },
+      "anchor_type": "big_number",
+      "allowed_component_families": [
+        "Typography",
+        "Images"
+      ],
+      "3d_element": null
+    }
+  ]
+}
